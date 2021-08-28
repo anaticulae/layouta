@@ -2,6 +2,13 @@
 
 Every noteable change is logged here.
 
+## v0.2.0
+
+### Feature
+
+* add method to determine pages layouts (a58210d532ac)
+* add method to determine document layout (4c250d65127f)
+
 ## v0.1.0
 
 ### Feature
