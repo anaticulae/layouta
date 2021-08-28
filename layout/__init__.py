@@ -10,6 +10,7 @@
 import os
 
 from layout.strategy import document_layout
+from layout.strategy import pages_layout
 
 __version__ = '0.1.0'
 

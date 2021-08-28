@@ -18,3 +18,10 @@ import layout
 def test_strategy_layout():
     result = layout.document_layout(power.PAPER14_PDF)
     assert iamraw.Layout.DOUBLECOLUMN in result
+
+
+def test_strategy_pages_layout():
+    result = layout.pages_layout(power.PAPER14_PDF)
+    result = [item for item in result if iamraw.Layout.DOUBLECOLUMN in item]
+    result = len(result)
+    assert result == 11  # MAY CHANGE LATER

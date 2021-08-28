@@ -25,3 +25,14 @@ def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
     if double_rate > LAYOUT_DOUBLECOLUM_RATE:
         result |= iamraw.Layout.DOUBLECOLUMN
     return result
+
+
+def pages_layout(path: str, pages: tuple = None) -> 'iamraw.Layouts':
+    doubles = layout.double.percentage(path=path, pages=pages)
+    result = []
+    for double_column in doubles:
+        current = iamraw.Layout.SINGLE
+        if double_column > LAYOUT_RATE_MIN:
+            current = iamraw.Layout.DOUBLECOLUMN
+        result.append(current)
+    return result
