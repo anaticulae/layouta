@@ -12,3 +12,5 @@ utila>=2.46.0<3.0.0
 opencv-python==4.5.2.52
 # pdfinfo
 rawmaker>=2.24.6<3.0.0
+# pdf renderer
+ghost>=0.2.3<1.0.0

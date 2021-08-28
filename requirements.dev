@@ -12,4 +12,4 @@ utilatest==0.8.4
 # reference to test data
 power==2.0.1
 
-genex==0.16.0
+genex==0.17.1
