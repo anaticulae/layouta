@@ -14,3 +14,5 @@ opencv-python==4.5.2.52
 rawmaker>=2.24.6<3.0.0
 # pdf renderer
 ghost>=0.2.3<1.0.0
+# layout information
+iamraw>=4.27.0<5.0.0
