@@ -2,5 +2,7 @@
 short = layout
 name = detect layouts
 
+pylint = --extension-pkg-allow-list=cv2
+
 [release]
 fail_on_finding = True
