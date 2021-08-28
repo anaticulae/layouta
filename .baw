@@ -4,4 +4,3 @@ name = detect layouts
 
 [release]
 fail_on_finding = True
-
