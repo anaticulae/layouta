@@ -12,21 +12,21 @@ import pytest
 import utila
 import utilatest
 
-import sections.paper.layout
+import layout.double
 
 
 @utilatest.longrun
 def test_layout():
-    percent = sections.paper.layout.percentage(power.PAPER14_PDF)
+    percent = layout.double.percentage(power.PAPER14_PDF)
     expected = (0.61, 1.0, 0.25, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.4, 0.5,
                 1.0, 1.0)
     assert utila.nears(percent, expected, 0.10)
 
 
 def test_layout_page2_page10():
-    percent = sections.paper.layout.percentage(power.PAPER14_PDF, pages=2)
+    percent = layout.double.percentage(power.PAPER14_PDF, pages=2)
     assert utila.near(percent[0], 0.25, diff=0.15)  # VALIDATED
-    percent = sections.paper.layout.percentage(power.PAPER14_PDF, pages=10)
+    percent = layout.double.percentage(power.PAPER14_PDF, pages=10)
     assert utila.near(percent[0], 0.55, diff=0.15)  # VALIDATED
 
 
@@ -38,7 +38,7 @@ def test_layout_page2_page10():
 ])
 @utilatest.nightly
 def test_layout_no_double_column(source):
-    percent = sections.paper.layout.percentage(source)
+    percent = layout.double.percentage(source)
     counted = len([item for item in percent if item is not None and item > 0.5])
     assert counted < 5, counted
 
@@ -52,7 +52,7 @@ def test_layout_no_double_column(source):
 ])
 @utilatest.longrun
 def test_layout_double_column(source):
-    percent = sections.paper.layout.percentage(source)
+    percent = layout.double.percentage(source)
     counted = len([item for item in percent if item is not None and item > 0.6])
     rate = counted / len(percent)
     assert rate >= 0.8, rate

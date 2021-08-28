@@ -11,11 +11,11 @@ import cv2
 import power
 import pytest
 
-import sections.paper.rectangle
+import layout.rectangle
 
 
 def test_image_frompdf():
-    image = sections.paper.rectangle.image_frompdf(power.PAPER18_PDF, page=0)
+    image = layout.rectangle.image_frompdf(power.PAPER18_PDF, page=0)
     assert image
 
 
@@ -27,10 +27,10 @@ def test_image_frompdf():
     ],
 )
 def test_image_bounding(source, page, expected):
-    image = sections.paper.rectangle.image_frompdf(source, page=page)
-    boundings = sections.paper.rectangle.image_boundings(image)
+    image = layout.rectangle.image_frompdf(source, page=page)
+    boundings = layout.rectangle.image_boundings(image)
     # render detected boundings
     img = cv2.imread(image)
-    img = sections.paper.rectangle.image_render_rectangle(img, boundings)
+    img = layout.rectangle.image_render_rectangle(img, boundings)
     cv2.imwrite(image, img)
     assert len(boundings) == expected
