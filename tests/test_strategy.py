@@ -44,6 +44,7 @@ def doubles():
 
 
 @pytest.mark.parametrize('source', doubles())
+@utilatest.longrun
 def test_strategy_double_layout(source):
     result = layout.document_layout(source)
     assert iamraw.Layout.DOUBLECOLUMN in result
