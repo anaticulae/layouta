@@ -7,8 +7,10 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import hardcore
 import iamraw
 import power
+import pytest
 import utilatest
 
 import layout
@@ -25,3 +27,23 @@ def test_strategy_pages_layout():
     result = [item for item in result if iamraw.Layout.DOUBLECOLUMN in item]
     result = len(result)
     assert result == 11  # MAY CHANGE LATER
+
+
+def doubles():
+    failing = {12, 13}
+    resources = power.DOUBLE_COLUMNS + list(hardcore.DOUBLE_COLUMN)
+    result = [
+        pytest.param(
+            item,
+            id=f'{index}',
+            marks=pytest.mark.xfail(reason='rotated not supported'),
+        ) if index in failing else pytest.param(item, id=f'{index}')
+        for index, item in enumerate(resources)
+    ]
+    return result
+
+
+@pytest.mark.parametrize('source', doubles())
+def test_strategy_double_layout(source):
+    result = layout.document_layout(source)
+    assert iamraw.Layout.DOUBLECOLUMN in result
