@@ -11,23 +11,16 @@ import os
 import typing
 
 import cv2
+import ghost
 import utila
 
-import layout
 
-GHOST = 'gswin64c' if os.name == 'nt' else 'gs'
-
-
-def image_frompdf(pdf: str, page: int, tmpdir=None) -> str:
-    if tmpdir is None:
-        tmpdir = utila.tmpdir(layout.ROOT)
+def image_frompdf(pdf: str, page: int):
+    root = ghost.pdfwrite(source=pdf, pages=page, dpi=300)
     outpath = utila.forward_slash(
-        os.path.join(tmpdir, f'image-{page}.png'),
+        os.path.join(root, '1.png'),
         newline=False,
     )
-    config = '-q -sDEVICE=png16m -r300 -dBATCH -dNOPAUSE -SAFE'
-    call = f'{GHOST} {config} -sPageList={page+1} -o {outpath} {pdf}'
-    utila.run(call)
     return outpath
 
 

@@ -20,7 +20,6 @@ LAYOUT_WORKER = 14
 def percentage(path: str, pages: tuple = None, debug: bool = False) -> tuple:
     utila.exists_assert(path)
     pdfpages = pdfinfo.pages.determine(path)
-    tmpdir = utila.tmpdir(root=layout.ROOT)
     with utila.GeorgFork(returncode=False, worker=LAYOUT_WORKER) as fork:
         for page in range(pdfpages):
             if utila.should_skip(page, pages):
@@ -30,7 +29,6 @@ def percentage(path: str, pages: tuple = None, debug: bool = False) -> tuple:
                 path=path,
                 page=page,
                 debug=debug,
-                tmpdir=tmpdir,
             )
     result = tuple(fork.result)
     return result
@@ -40,9 +38,8 @@ def extract_page(
     path: str,
     page: int,
     debug: bool = False,
-    tmpdir=None,
 ) -> float:
-    image = layout.rectangle.image_frompdf(path, page, tmpdir=tmpdir)
+    image = layout.rectangle.image_frompdf(pdf=path, page=page)
     boundings = layout.rectangle.image_boundings(image)
     img = cv2.imread(image)
     if debug:
