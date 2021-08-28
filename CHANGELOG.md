@@ -2,6 +2,12 @@
 
 Every noteable change is logged here.
 
+## v0.2.1
+
+### Fix
+
+* skip rotated pages (1faf15d62533)
+
 ## v0.2.0
 
 ### Feature
