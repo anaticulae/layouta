@@ -1,0 +1,27 @@
+# =============================================================================
+# C O P Y R I G H T
+# -----------------------------------------------------------------------------
+# Copyright (c) 2021 by Helmut Konrad Fahrendholz. All rights reserved.
+# This file is property of Helmut Konrad Fahrendholz. Any unauthorized copy,
+# use or distribution is an offensive act against international law and may
+# be prosecuted under federal law. Its content is company confidential.
+# =============================================================================
+
+import iamraw
+
+import layout.double
+
+LAYOUT_RATE_MIN = 0.6  # TODO: HOLY VALUE
+LAYOUT_DOUBLECOLUM_RATE = 0.7
+
+
+def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
+    doubles = layout.double.percentage(path=path, pages=pages)
+    page_count = len(doubles)
+    double_count = len([item for item in doubles if item > LAYOUT_RATE_MIN])
+    double_rate = double_count / page_count
+    result = iamraw.Layout.STANDARD
+    # double column layout
+    if double_rate > LAYOUT_DOUBLECOLUM_RATE:
+        result |= iamraw.Layout.DOUBLECOLUMN
+    return result
