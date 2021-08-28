@@ -18,7 +18,9 @@ LAYOUT_DOUBLECOLUM_RATE = 0.7
 def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
     doubles = layout.double.percentage(path=path, pages=pages)
     page_count = len(doubles)
-    double_count = len([item for item in doubles if item > LAYOUT_RATE_MIN])
+    double_count = len([
+        item for item in doubles if item != 'rotated' and item > LAYOUT_RATE_MIN
+    ])
     double_rate = double_count / page_count
     result = iamraw.Layout.STANDARD
     # double column layout
