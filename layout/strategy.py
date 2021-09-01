@@ -21,7 +21,10 @@ def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
     double_count = len([
         item for item in doubles if item != 'rotated' and item > LAYOUT_RATE_MIN
     ])
-    double_rate = double_count / page_count
+    if page_count:
+        double_rate = double_count / page_count
+    else:
+        double_rate = 0.0
     result = iamraw.Layout.STANDARD
     # double column layout
     if double_rate > LAYOUT_DOUBLECOLUM_RATE:
