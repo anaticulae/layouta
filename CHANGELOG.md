@@ -2,6 +2,12 @@
 
 Every noteable change is logged here.
 
+## v0.2.2
+
+### Fix
+
+* handle zero page division (558e6ca98530)
+
 ## v0.2.1
 
 ### Fix
