@@ -11,6 +11,7 @@ import hardcore
 import iamraw
 import power
 import pytest
+import utila
 import utilatest
 
 import layout
@@ -30,15 +31,16 @@ def test_strategy_pages_layout():
 
 
 def doubles():
-    failing = {12, 13}
-    resources = power.DOUBLE_COLUMNS + list(hardcore.DOUBLE_COLUMN)
+    failing = {'Linuxforbeginners', 'beno'}
+    resources = power.DOUBLECOLUMNS + list(hardcore.DOUBLE_COLUMN)
+    named = [(item, utila.simple(utila.file_name(item))) for item in resources]
     result = [
         pytest.param(
-            item,
-            id=f'{index}',
-            marks=pytest.mark.xfail(reason='rotated not supported'),
-        ) if index in failing else pytest.param(item, id=f'{index}')
-        for index, item in enumerate(resources)
+            path,
+            id=name,
+            marks=pytest.mark.xfail(reason='rotation not supported'),
+        ) if name in failing else pytest.param(path, id=name)
+        for path, name in named
     ]
     return result
 
