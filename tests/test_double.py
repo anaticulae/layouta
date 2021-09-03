@@ -31,6 +31,7 @@ def test_layout_page2_page10():
 
 
 @pytest.mark.parametrize('source', [
+    pytest.param(power.PAPER16_PDF, id='paper16'),
     pytest.param(power.PAPER18_PDF, id='paper18'),
     pytest.param(power.PAPER23_PDF, id='paper23'),
     pytest.param(power.PAPER42_PDF, id='paper42'),
