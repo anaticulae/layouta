@@ -15,10 +15,10 @@ import ghost
 import utila
 
 
-def image_frompdf(pdf: str, page: int):
-    root = ghost.pdfwrite(source=pdf, pages=page, dpi=300)
+def image_frompdf(pdf: str, page: int, tmpdir=None):
+    root = ghost.pdfwrite(source=pdf, pages=page, dpi=300, root=tmpdir)
     outpath = utila.forward_slash(
-        os.path.join(root, '1.png'),
+        os.path.join(root, f'{page}.png'),
         newline=False,
     )
     return outpath
