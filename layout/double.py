@@ -72,6 +72,9 @@ def double_column(  # pylint:disable=R0914
     """
     if not boundings:
         return None
+    if len(boundings) <= 1:
+        # double column requires a least two boundings
+        return 0.0
     # remove yoffset to ignore space before first rectangle
     y0 = min(item[1] for item in boundings)
     boundings = [

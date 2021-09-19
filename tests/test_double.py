@@ -36,9 +36,13 @@ def test_layout_page2_page10():
     pytest.param(power.PAPER23_PDF, id='paper23'),
     pytest.param(power.PAPER42_PDF, id='paper42'),
     pytest.param(power.MASTER072_PDF, id='master72'),
+    pytest.param(power.BACHELOR111_PDF, id='bachelor111'),
 ])
 @utilatest.nightly
 def test_layout_no_double_column(source):
+    """\
+    bachelor111: regression test, do not detect pages 100->110 as double
+    """
     percent = layout.double.percentage(source)
     counted = len([item for item in percent if item is not None and item > 0.5])
     assert counted < 5, counted
