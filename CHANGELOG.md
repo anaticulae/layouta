@@ -2,6 +2,16 @@
 
 Every noteable change is logged here.
 
+## v0.2.3
+
+### Feature
+
+* write extracted files to a single folder (60871e550776)
+
+### Fix
+
+* do not detect single element as double column (640933101602)
+
 ## v0.2.2
 
 ### Fix
