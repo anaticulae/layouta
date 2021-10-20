@@ -7,12 +7,13 @@
 # be prosecuted under federal law. Its content is company confidential.
 #==============================================================================
 
-utila>=2.59.0<3.0.0
+utila>=2.62.1<3.0.0
+configo>=0.17.0<1.0.0
 # contour detection
 opencv-python==4.5.2.52
 # pdfinfo
-rawmaker>=2.27.1<3.0.0
+rawmaker>=2.30.1<3.0.0
 # pdf renderer
 ghost>=0.3.1<1.0.0
 # layout information
-iamraw>=4.38.1<5.0.0
+iamraw>=4.46.0<5.0.0
