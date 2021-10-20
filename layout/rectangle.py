@@ -10,9 +10,17 @@
 import os
 import typing
 
+import configo
 import cv2
 import ghost
 import utila
+
+RECTANGLE_WIDTH_MIN = configo.HV_INT_PLUS(default=250)
+
+RECTANGLE_HEIGHT_MIN = configo.HV_INT_PLUS(default=150)
+
+RECTANGLE_SIZE_MIN = configo.HV_INT_PLUS(default=RECTANGLE_WIDTH_MIN *
+                                         RECTANGLE_HEIGHT_MIN)
 
 
 def image_frompdf(pdf: str, page: int, tmpdir=None):
@@ -22,11 +30,6 @@ def image_frompdf(pdf: str, page: int, tmpdir=None):
         newline=False,
     )
     return outpath
-
-
-RECTANGLE_WIDTH_MIN = 250
-RECTANGLE_HEIGHT_MIN = 150
-RECTANGLE_SIZE_MIN = RECTANGLE_WIDTH_MIN * RECTANGLE_HEIGHT_MIN  # TODO: HOLY VALUE
 
 
 def image_boundings(image: str) -> list:

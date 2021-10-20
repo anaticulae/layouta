@@ -7,6 +7,7 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import configo
 import cv2
 import pdfinfo.pages
 import utila
@@ -57,7 +58,7 @@ def extract_page(
 
 
 PAGE_HEIGHT = '3508'  # 300 DPI DINA4
-DOUBLE_MIN_HEIGHT = 1000  # TODO: HOLY VALUE
+DOUBLE_MIN_HEIGHT = configo.HV_FLOAT_PLUS(default=1000.0)
 
 
 def double_column(  # pylint:disable=R0914

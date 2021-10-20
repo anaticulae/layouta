@@ -7,12 +7,14 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import configo
 import iamraw
 
 import layout.double
 
-LAYOUT_RATE_MIN = 0.6  # TODO: HOLY VALUE
-LAYOUT_DOUBLECOLUM_RATE = 0.7
+LAYOUT_RATE_MIN = configo.HV_PERCENT_PLUS(default=60.0)
+
+LAYOUT_DOUBLECOLUM_RATE = configo.HV_PERCENT_PLUS(default=70.0)
 
 
 def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
