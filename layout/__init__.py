@@ -12,6 +12,6 @@ import os
 from layout.strategy import document_layout
 from layout.strategy import pages_layout
 
-__version__ = '0.2.3'
+__version__ = '0.2.4'
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
