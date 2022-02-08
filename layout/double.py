@@ -58,14 +58,15 @@ def extract_page(
 
 
 PAGE_HEIGHT = '3508'  # 300 DPI DINA4
+
 DOUBLE_MIN_HEIGHT = configo.HV_FLOAT_PLUS(default=1000.0)
 
 
-def double_column(  # pylint:disable=R0914
+def double_column(
     boundings,
     stepsize=5.0,
     height_min=DOUBLE_MIN_HEIGHT,
-) -> float:  # pylint:disable=R0914
+) -> float:
     """\
     >>> double_column(((0, 2, 500, 250), (0, 270, 250, 400), (290, 270, 500, 400)),
     ... stepsize=5.0, height_min=250)
@@ -76,6 +77,26 @@ def double_column(  # pylint:disable=R0914
     if len(boundings) <= 1:
         # double column requires a least two boundings
         return 0.0
+    if not (centered := determine_center(boundings, height_min=height_min)):
+        return 0.0
+    height, center_left, center_right = centered
+    double = bounding_todouble(
+        boundings,
+        center_left,
+        center_right,
+        stepsize=stepsize,
+    )
+    # determine rate of being a double column page
+    percent = 1.0 / height
+    result = 0.0
+    for item in double:
+        start, end = item[0], item[-1]
+        result += percent * (end - start)
+    result: float = utila.roundme(result)
+    return result
+
+
+def determine_center(boundings, height_min):
     # remove yoffset to ignore space before first rectangle
     y0 = min(item[1] for item in boundings)
     boundings = [
@@ -91,9 +112,16 @@ def double_column(  # pylint:disable=R0914
     # determine center which divides left and right content column
     center_left = width * 0.40
     center_right = width * 0.60
-    # decide if bounding is
-    #   normal(spanning complete line) or
-    #   double(left and/or right) content
+    return height, center_left, center_right
+
+
+def bounding_todouble(
+    boundings,
+    center_left,
+    center_right,
+    stepsize: float,
+):
+    # TODO: NORMAL IS NOT REQUIRED?
     normal = []
     double = []
     for x0, y0, x1, y1 in boundings:
@@ -112,11 +140,4 @@ def double_column(  # pylint:disable=R0914
     double = utila.groupby_diff(double, maxdiff=stepsize * 2)
     double.sort()
     normal.sort()
-    # determine rate of being a double column page
-    percent = 1.0 / height
-    result = 0.0
-    for item in double:
-        start, end = item[0], item[-1]
-        result += percent * (end - start)
-    result: float = utila.roundme(result)
-    return result
+    return double
