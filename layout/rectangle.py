@@ -68,15 +68,23 @@ def image_boundings(image: str) -> list:
     return result
 
 
-def image_render_rectangle(image, boundings: tuple):
+RECTANGLE_BORDER_COLOR = (255, 100, 100)
+
+
+def image_render_rectangle(
+    image,
+    boundings: tuple,
+    border_color: tuple = RECTANGLE_BORDER_COLOR,
+    border_width: int = 10,
+):
     for bounding in boundings:
         xleft, ytop, xright, ybottom = bounding
         cv2.rectangle(
             image,
             (xleft, ytop),
             (xright, ybottom),
-            (255, 100, 100),
-            10,
+            border_color,
+            border_width,
         )
     return image
 
