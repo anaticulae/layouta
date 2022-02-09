@@ -7,6 +7,8 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import statistics
+
 import power
 import pytest
 import utila
@@ -64,3 +66,17 @@ def test_layout_double_column(source):
     counted = [item for item in percent if item is not None and item > 0.6]
     rate = len(counted) / len(percent)
     assert rate >= 0.8, rate
+
+
+def test_layout_density_book173p170t173():
+    source = power.BOOK173_PDF
+    pages = utila.rtuple(170, 174)
+    percent = layout.double.percentage(source, pages=pages)
+    low = [statistics.mean(item[1]) for item in percent]
+    source = power.PAPER014_PDF
+    percent = layout.double.percentage(source)
+    high = [statistics.mean(item[1]) for item in percent]
+    low_count = len([item for item in low if item < 0.11])
+    high_count = len([item for item in high if item > 0.11])
+    assert low_count == 3
+    assert high_count == 14
