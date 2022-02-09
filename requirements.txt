@@ -17,3 +17,4 @@ rawmaker>=2.31.0<3.0.0
 ghost>=0.3.2<1.0.0
 # layout information
 iamraw>=4.52.3<5.0.0
+Pillow>=8.2.0
