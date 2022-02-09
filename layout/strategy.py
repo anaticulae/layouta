@@ -19,6 +19,7 @@ LAYOUT_DOUBLECOLUM_RATE = configo.HV_PERCENT_PLUS(default=70.0)
 
 def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
     doubles = layout.double.percentage(path=path, pages=pages)
+    doubles = [item[0] for item in doubles]
     page_count = len(doubles)
     double_count = len([
         item for item in doubles if item != 'rotated' and item > LAYOUT_RATE_MIN
@@ -37,7 +38,7 @@ def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
 def pages_layout(path: str, pages: tuple = None) -> 'iamraw.Layouts':
     doubles = layout.double.percentage(path=path, pages=pages)
     result = []
-    for double_column in doubles:
+    for double_column, density in doubles:
         current = iamraw.Layout.SINGLE
         if double_column > LAYOUT_RATE_MIN:
             current = iamraw.Layout.DOUBLECOLUMN

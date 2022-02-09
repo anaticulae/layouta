@@ -53,8 +53,9 @@ def extract_page(
     height, width, _ = img.shape
     if width > height:
         return 'rotated'
+    density = layout.rectangle.density(image, boundings)
     rate = double_column(boundings)
-    return rate
+    return rate, density
 
 
 PAGE_HEIGHT = '3508'  # 300 DPI DINA4
