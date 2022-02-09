@@ -13,6 +13,7 @@ import typing
 import configo
 import cv2
 import ghost
+import PIL.Image
 import utila
 
 RECTANGLE_WIDTH_MIN = configo.HV_INT_PLUS(default=250)
@@ -103,3 +104,18 @@ def contour_maximize(contour: typing.List[typing.Tuple]) -> tuple:
     ytop, ybottom = min(y), max(y)
     rectangle = (xleft, ytop, xright, ybottom)
     return rectangle
+
+
+def density(image, boundings) -> tuple:
+    result = []
+    utila.exists_assert(image)
+    with PIL.Image.open(image,) as loaded:
+        img = loaded.convert('1')
+        for bounding in boundings:
+            cropped = img.crop(bounding)
+            histogram = cropped.histogram()
+            black, white = histogram[0], histogram[-1]
+            rate = black / (black + white)
+            result.append(rate)
+    result: tuple = tuple(result)
+    return result
