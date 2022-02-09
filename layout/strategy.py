@@ -35,7 +35,7 @@ def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
     return result
 
 
-def pages_layout(path: str, pages: tuple = None) -> 'iamraw.Layouts':
+def pages_layout(path: str, pages: tuple = None) -> iamraw.Layouts:
     doubles = layout.double.percentage(path=path, pages=pages)
     result = []
     for double_column, density in doubles:
