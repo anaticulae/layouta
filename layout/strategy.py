@@ -7,6 +7,8 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import statistics
+
 import configo
 import iamraw
 
@@ -35,6 +37,9 @@ def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
     return result
 
 
+DOUBLE_COLUMN_HIGH_DENSITY = configo.HV_PERCENT_PLUS(default=11)
+
+
 def pages_layout(path: str, pages: tuple = None) -> iamraw.Layouts:
     doubles = layout.double.percentage(path=path, pages=pages)
     result = []
@@ -42,5 +47,7 @@ def pages_layout(path: str, pages: tuple = None) -> iamraw.Layouts:
         current = iamraw.Layout.SINGLE
         if double_column > LAYOUT_RATE_MIN:
             current = iamraw.Layout.DOUBLECOLUMN
+            if statistics.mean(density) > DOUBLE_COLUMN_HIGH_DENSITY:
+                current = iamraw.Layout.DOUBLECOLUMN_HIGHDENSITY
         result.append(current)
     return result

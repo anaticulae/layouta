@@ -25,7 +25,10 @@ def test_strategy_layout():
 
 def test_strategy_pages_layout():
     result = layout.pages_layout(power.PAPER14_PDF)
-    result = [item for item in result if iamraw.Layout.DOUBLECOLUMN in item]
+    result = [
+        item for item in result
+        if iamraw.Layout.DOUBLECOLUMN_HIGHDENSITY in item
+    ]
     result = len(result)
     assert result == 11  # MAY CHANGE LATER
 
