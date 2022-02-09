@@ -15,13 +15,13 @@ import layout.rectangle
 
 
 def test_image_frompdf():
-    image = layout.rectangle.image_frompdf(power.PAPER18_PDF, page=0)
+    image = layout.rectangle.image_frompdf(power.PAPER018_PDF, page=0)
     assert image
 
 
 @pytest.mark.parametrize('source, page, expected', [
-    pytest.param(power.PAPER18_PDF, 1, 1, id='paper18page1'),
-    pytest.param(power.PAPER14_PDF, 10, 9, id='paper14page10'),
+    pytest.param(power.PAPER018_PDF, 1, 1, id='paper018page1'),
+    pytest.param(power.PAPER014_PDF, 10, 9, id='paper014page10'),
 ])
 def test_image_bounding(source, page, expected):
     image = layout.rectangle.image_frompdf(source, page=page)

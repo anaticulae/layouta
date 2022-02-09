@@ -19,7 +19,7 @@ import layout.double
 
 @utilatest.longrun
 def test_layout():
-    percent = layout.double.percentage(power.PAPER14_PDF)
+    percent = layout.double.percentage(power.PAPER014_PDF)
     percent = [item[0] for item in percent]
     expected = (0.61, 1.0, 0.25, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.4, 0.5,
                 1.0, 1.0)
@@ -27,17 +27,17 @@ def test_layout():
 
 
 def test_layout_page2_page10():
-    percent = layout.double.percentage(power.PAPER14_PDF, pages=2)[0]
+    percent = layout.double.percentage(power.PAPER014_PDF, pages=2)[0]
     assert utila.near(percent[0], 0.25, diff=0.15)  # VALIDATED
-    percent = layout.double.percentage(power.PAPER14_PDF, pages=10)[0]
+    percent = layout.double.percentage(power.PAPER014_PDF, pages=10)[0]
     assert utila.near(percent[0], 0.55, diff=0.15)  # VALIDATED
 
 
 @pytest.mark.parametrize('source', [
-    pytest.param(power.PAPER16_PDF, id='paper16'),
-    pytest.param(power.PAPER18_PDF, id='paper18'),
-    pytest.param(power.PAPER23_PDF, id='paper23'),
-    pytest.param(power.PAPER42_PDF, id='paper42'),
+    pytest.param(power.PAPER016_PDF, id='paper016'),
+    pytest.param(power.PAPER018_PDF, id='paper018'),
+    pytest.param(power.PAPER023_PDF, id='paper023'),
+    pytest.param(power.PAPER042_PDF, id='paper042'),
     pytest.param(power.MASTER072_PDF, id='master72'),
     pytest.param(power.BACHELOR111_PDF, id='bachelor111'),
 ])
@@ -53,11 +53,11 @@ def test_layout_no_double_column(source):
 
 
 @pytest.mark.parametrize('source', [
-    pytest.param(power.PAPER06_PDF, id='paper6'),
-    pytest.param(power.PAPER06B_PDF, id='paper6b'),
-    pytest.param(power.PAPER06MATH_PDF, id='paper6math'),
-    pytest.param(power.PAPER09_PDF, id='paper09'),
-    pytest.param(power.PAPER10_PDF, id='paper10'),
+    pytest.param(power.PAPER006_PDF, id='paper006'),
+    pytest.param(power.PAPER006B_PDF, id='paper006b'),
+    pytest.param(power.PAPER006MATH_PDF, id='paper006math'),
+    pytest.param(power.PAPER009_PDF, id='paper009'),
+    pytest.param(power.PAPER010_PDF, id='paper010'),
 ])
 @utilatest.longrun
 def test_layout_double_column(source):
