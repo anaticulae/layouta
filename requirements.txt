@@ -10,7 +10,7 @@
 utila>=2.87.2<3.0.0
 configo>=0.21.0<1.0.0
 # contour detection
-opencv_python==4.6.0.66
+opencv_python>=4.6.0.66<5.0.0
 # pdfinfo
 rawmaker>=2.39.5<3.0.0
 # pdf renderer
