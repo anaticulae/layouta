@@ -9,6 +9,7 @@
 
 import configo
 import cv2
+import ghost
 import pdfinfo.pages
 import utila
 
@@ -37,12 +38,17 @@ def percentage(path: str, pages: tuple = None, debug: bool = False) -> tuple:
     return result
 
 
+NO_GHOST = 0.0, 0.0
+
+
 def extract_page(
     path: str,
     page: int,
     tmpdir=None,
     debug: bool = False,
 ) -> float:
+    if not ghost.HAS_GHOST:
+        return NO_GHOST
     image = layout.rectangle.image_frompdf(pdf=path, page=page, tmpdir=tmpdir)
     boundings = layout.rectangle.image_boundings(image)
     img = cv2.imread(image)  # pylint:disable=E1101
