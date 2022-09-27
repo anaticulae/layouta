@@ -15,8 +15,10 @@ import utila
 import utilatest
 
 import layout.double
+import tests
 
 
+@tests.ghost
 @utilatest.longrun
 def test_layout():
     percent = layout.double.percentage(power.PAPER014_PDF)
@@ -26,6 +28,7 @@ def test_layout():
     assert utila.nears(percent, expected, 0.10)
 
 
+@tests.ghost
 def test_layout_page2_page10():
     percent = layout.double.percentage(power.PAPER014_PDF, pages=2)[0]
     assert utila.near(percent[0], 0.25, diff=0.15)  # VALIDATED
@@ -52,6 +55,7 @@ def test_layout_no_double_column(source):
     assert counted < 5, counted
 
 
+@tests.ghost
 @pytest.mark.parametrize('source', [
     pytest.param(power.PAPER006_PDF, id='paper006'),
     pytest.param(power.PAPER006B_PDF, id='paper006b'),
@@ -68,6 +72,7 @@ def test_layout_double_column(source):
     assert rate >= 0.8, rate
 
 
+@tests.ghost
 def test_layout_density_book173p170t173():
     source = power.BOOK173_PDF
     pages = utila.rtuple(170, 174)

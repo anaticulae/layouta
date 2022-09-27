@@ -12,13 +12,16 @@ import power
 import pytest
 
 import layout.rectangle
+import tests
 
 
+@tests.ghost
 def test_image_frompdf():
     image = layout.rectangle.image_frompdf(power.PAPER018_PDF, page=0)
     assert image
 
 
+@tests.ghost
 @pytest.mark.parametrize('source, page, expected', [
     pytest.param(power.PAPER018_PDF, 1, 1, id='paper018page1'),
     pytest.param(power.PAPER014_PDF, 10, 9, id='paper014page10'),

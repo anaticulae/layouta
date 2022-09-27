@@ -15,14 +15,17 @@ import utila
 import utilatest
 
 import layout
+import tests
 
 
+@tests.ghost
 @utilatest.longrun
 def test_strategy_layout():
     result = layout.document_layout(power.PAPER014_PDF)
     assert iamraw.Layout.DOUBLECOLUMN in result
 
 
+@tests.ghost
 def test_strategy_pages_layout():
     result = layout.pages_layout(power.PAPER014_PDF)
     result = [
@@ -48,6 +51,7 @@ def doubles():
     return result
 
 
+@tests.ghost
 @pytest.mark.parametrize('source', doubles())
 @utilatest.longrun
 def test_strategy_double_layout(source):
