@@ -45,11 +45,11 @@ def extract_page(
 ) -> float:
     image = layout.rectangle.image_frompdf(pdf=path, page=page, tmpdir=tmpdir)
     boundings = layout.rectangle.image_boundings(image)
-    img = cv2.imread(image)
+    img = cv2.imread(image)  # pylint:disable=E1101
     if debug:
         # render detected rectangle into result image
         layout.rectangle.image_render_rectangle(img, boundings)
-        cv2.imwrite(image, img)
+        cv2.imwrite(image, img)  # pylint:disable=E1101
     height, width, _ = img.shape
     if width > height:
         return 'rotated'

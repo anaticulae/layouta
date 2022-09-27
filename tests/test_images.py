@@ -30,7 +30,7 @@ def test_image_bounding(source, page, expected):
     image = layout.rectangle.image_frompdf(source, page=page)
     boundings = layout.rectangle.image_boundings(image)
     # render detected boundings
-    img = cv2.imread(image)
+    img = cv2.imread(image)  # pylint:disable=E1101
     img = layout.rectangle.image_render_rectangle(img, boundings)
-    cv2.imwrite(image, img)
+    cv2.imwrite(image, img)  # pylint:disable=E1101
     assert len(boundings) == expected

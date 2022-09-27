@@ -33,6 +33,7 @@ def image_frompdf(pdf: str, page: int, tmpdir=None):
     return outpath
 
 
+# pylint:disable=E1101
 def image_boundings(image: str) -> list:
     utila.exists_assert(image)
     img = cv2.imread(image)
