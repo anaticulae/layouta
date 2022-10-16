@@ -26,7 +26,7 @@ def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
     double_count = len([
         item for item in doubles if item != 'rotated' and item > LAYOUT_RATE_MIN
     ])
-    if page_count:
+    if page_count:  # pylint:disable=W0160
         double_rate = double_count / page_count
     else:
         double_rate = 0.0
@@ -46,7 +46,7 @@ def pages_layout(path: str, pages: tuple = None) -> iamraw.Layouts:
     for double_column, density in doubles:
         current = iamraw.Layout.SINGLE
         if double_column > LAYOUT_RATE_MIN:
-            current = iamraw.Layout.DOUBLECOLUMN
+            current = iamraw.Layout.DOUBLECOLUMN  # pylint:disable=R0204
             if statistics.mean(density) > DOUBLE_COLUMN_HIGH_DENSITY:
                 current = iamraw.Layout.DOUBLECOLUMN_HIGHDENSITY
         result.append(current)
