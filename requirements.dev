@@ -7,7 +7,7 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-utilatest==0.19.0
+utilatest==0.24.1
 # reference to test data
-power==2.14.1
-hardcore==0.7.0
+power==2.19.0
+hardcore==0.8.0
