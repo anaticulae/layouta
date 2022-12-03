@@ -47,8 +47,7 @@ pipeline {
         }
         stage('all'){
             steps{
-                sh 'baw --docken test all -n32'
-                //script{baw.all()}
+                script{baw.all()}
             }
         }
         stage('release'){
