@@ -8,7 +8,6 @@
 # =============================================================================
 
 import os
-import typing
 
 import configo
 import cv2
@@ -56,17 +55,17 @@ def image_boundings(image: str) -> list:
     result = []
     for group in contours:
         rectangle = contour_maximize(group)
-        if utila.rectangle_size(rectangle) < RECTANGLE_SIZE_MIN:
+        if utila.rect_size(rectangle) < RECTANGLE_SIZE_MIN:
             continue
-        if utila.rectangle_width(rectangle) < RECTANGLE_WIDTH_MIN:
+        if utila.rect_width(rectangle) < RECTANGLE_WIDTH_MIN:
             continue
-        if utila.rectangle_height(rectangle) < RECTANGLE_HEIGHT_MIN:
+        if utila.rect_height(rectangle) < RECTANGLE_HEIGHT_MIN:
             continue
         result.append(rectangle)
     for _ in range(10):
         # TODO: REMOVE AFTER FIXING RECTANGLE CLUSTER
-        result = utila.intersecting_rectangle_cluster(result)
-        result = [utila.rectangle_max(item) for item in result]
+        result = utila.rect_intersecting_cluster(result)
+        result = [utila.rect_max(item) for item in result]
     return result
 
 
@@ -91,7 +90,7 @@ def image_render_rectangle(
     return image
 
 
-def contour_maximize(contour: typing.List[typing.Tuple]) -> tuple:
+def contour_maximize(contour: list[tuple]) -> tuple:
     """\
     Args:
         contour: list of points(x, y)

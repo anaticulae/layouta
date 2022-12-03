@@ -142,7 +142,7 @@ def bounding_todouble(
             else:
                 normal.append(yn)
     # avoid duplicated content
-    double, normal = utila.make_unique(double), utila.make_unique(normal)
+    double, normal = utila.unique(double), utila.unique(normal)
     double = [item for item in double if item not in normal]
     double = utila.groupby_diff(double, maxdiff=stepsize * 2)
     double.sort()

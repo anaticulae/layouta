@@ -34,7 +34,7 @@ def test_strategy_pages_layout():
         if iamraw.Layout.DOUBLECOLUMN_HIGHDENSITY in item
     ]
     result = len(result)
-    assert result in (9, 11)  # MAY CHANGE LATER
+    assert result in {9, 11}  # MAY CHANGE LATER
 
 
 def doubles():
