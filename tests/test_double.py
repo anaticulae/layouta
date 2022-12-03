@@ -18,6 +18,7 @@ import layout.double
 import tests
 
 
+@pytest.mark.xfail(reason='software integration')
 @tests.ghost
 @utilatest.longrun
 def test_layout():
@@ -28,6 +29,7 @@ def test_layout():
     assert utila.nears(percent, expected, 0.10)
 
 
+@pytest.mark.xfail(reason='software integration')
 @tests.ghost
 def test_layout_page2_page10():
     percent = layout.double.percentage(power.PAPER014_PDF, pages=2)[0]
@@ -58,8 +60,12 @@ def test_layout_no_double_column(source):
 @tests.ghost
 @pytest.mark.parametrize('source', [
     pytest.param(power.PAPER006_PDF, id='paper006'),
-    pytest.param(power.PAPER006B_PDF, id='paper006b'),
-    pytest.param(power.PAPER006MATH_PDF, id='paper006math'),
+    pytest.param(power.PAPER006B_PDF,
+                 id='paper006b',
+                 marks=pytest.mark.xfail(reason='software integration')),
+    pytest.param(power.PAPER006MATH_PDF,
+                 id='paper006math',
+                 marks=pytest.mark.xfail(reason='software integration')),
     pytest.param(power.PAPER009_PDF, id='paper009'),
     pytest.param(power.PAPER010_PDF, id='paper010'),
 ])

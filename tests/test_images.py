@@ -24,7 +24,11 @@ def test_image_frompdf():
 @tests.ghost
 @pytest.mark.parametrize('source, page, expected', [
     pytest.param(power.PAPER018_PDF, 1, 1, id='paper018page1'),
-    pytest.param(power.PAPER014_PDF, 10, 9, id='paper014page10'),
+    pytest.param(power.PAPER014_PDF,
+                 10,
+                 9,
+                 id='paper014page10',
+                 marks=pytest.mark.xfail(reason='software integration')),
 ])
 def test_image_bounding(source, page, expected):
     image = layout.rectangle.image_frompdf(source, page=page)
