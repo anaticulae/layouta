@@ -2,6 +2,18 @@
 
 Every noteable change is logged here.
 
+## v0.3.3 (2022-12-03)
+
+### Chore
+
+* use quick installer (57a048779831)
+* upgrade pipeline (26d006be0353)
+* add pipe library (14e6329c58aa)
+* convert nightly to all (b49aea63e09f)
+* upgrade to image with ghost support (3c6caee4da7d)
+* do not run in privileged mode (1e86393f7cb7)
+* upgrade requirements.txt (f03b2e6fd84a)
+
 ## v0.3.0
 
 ### Feature
