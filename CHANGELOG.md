@@ -2,6 +2,13 @@
 
 Every noteable change is logged here.
 
+## v0.3.4 (2022-12-06)
+
+### Chore
+
+* upgrade requirements.txt (656719baa4c2)
+* docken is not required (bdb46838a8a2)
+
 ## v0.3.3 (2022-12-03)
 
 ### Chore
