@@ -8,11 +8,11 @@
 #==============================================================================
 
 import os
+from importlib.metadata import version
 
 from layouta.strategy import document_layouta
 from layouta.strategy import pages_layouta
 
-__version__ = '0.3.4'
-
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PACKAGE = 'layouta'
+__version__ = version(PACKAGE)
