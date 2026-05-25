@@ -1,6 +1,6 @@
 [project]
-short = layout
-name = detect layouts
+short = layouta
+name = detect layoutas
 
 pylint = --extension-pkg-allow-list=cv2
 

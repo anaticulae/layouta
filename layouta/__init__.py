@@ -9,10 +9,10 @@
 
 import os
 
-from layout.strategy import document_layout
-from layout.strategy import pages_layout
+from layouta.strategy import document_layouta
+from layouta.strategy import pages_layouta
 
 __version__ = '0.3.4'
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-PACKAGE = 'layout'
+PACKAGE = 'layouta'

@@ -26,7 +26,7 @@ Every noteable change is logged here.
 ### Feature
 
 * add high density double column (85e617df9a4d)
-* add density to layout determiner (ef08b55dbb79)
+* add density to layouta determiner (ef08b55dbb79)
 * add method to determine black and white density (33e319820075)
 
 ### Documentation
@@ -63,8 +63,8 @@ Every noteable change is logged here.
 
 ### Feature
 
-* add method to determine pages layouts (a58210d532ac)
-* add method to determine document layout (4c250d65127f)
+* add method to determine pages layoutas (a58210d532ac)
+* add method to determine document layouta (4c250d65127f)
 
 ## v0.1.0
 

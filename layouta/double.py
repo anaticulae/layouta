@@ -13,8 +13,8 @@ import pdflog.pages
 import ughost
 import utilo
 
-import layout
-import layout.rectangle
+import layouta
+import layouta.rectangle
 
 LAYOUT_WORKER = 14
 
@@ -22,7 +22,7 @@ LAYOUT_WORKER = 14
 def percentage(path: str, pages: tuple = None, debug: bool = False) -> tuple:
     utilo.exists_assert(path)
     pdfpages = pdflog.pages.determine(path)
-    tmpdir = utilo.tmpdir(layout.ROOT)
+    tmpdir = utilo.tmpdir(layouta.ROOT)
     with utilo.GeorgFork(returncode=False, worker=LAYOUT_WORKER) as fork:
         for page in range(pdfpages):
             if utilo.should_skip(page, pages):
@@ -49,17 +49,17 @@ def extract_page(
 ) -> float:
     if not ughost.HAS_GHOST:
         return NO_GHOST
-    image = layout.rectangle.image_frompdf(pdf=path, page=page, tmpdir=tmpdir)
-    boundings = layout.rectangle.image_boundings(image)
+    image = layouta.rectangle.image_frompdf(pdf=path, page=page, tmpdir=tmpdir)
+    boundings = layouta.rectangle.image_boundings(image)
     img = cv2.imread(image)  # pylint:disable=E1101
     if debug:
         # render detected rectangle into result image
-        layout.rectangle.image_render_rectangle(img, boundings)
+        layouta.rectangle.image_render_rectangle(img, boundings)
         cv2.imwrite(image, img)  # pylint:disable=E1101
     height, width, _ = img.shape
     if width > height:
         return 'rotated'
-    density = layout.rectangle.density(image, boundings)
+    density = layouta.rectangle.density(image, boundings)
     rate = double_column(boundings)
     return rate, density
 

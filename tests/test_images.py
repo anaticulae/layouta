@@ -12,14 +12,14 @@ import hoverpower
 import pytest
 import utilotest
 
-import layout.rectangle
+import layouta.rectangle
 import tests
 
 
 @tests.ughost
 @utilotest.requires(hoverpower.PAPER018_PDF)
 def test_image_frompdf():
-    image = layout.rectangle.image_frompdf(hoverpower.PAPER018_PDF, page=0)
+    image = layouta.rectangle.image_frompdf(hoverpower.PAPER018_PDF, page=0)
     assert image
 
 
@@ -34,10 +34,10 @@ def test_image_frompdf():
 ])
 def test_image_bounding(source, page, expected):
     utilotest.fixture_requires(source)
-    image = layout.rectangle.image_frompdf(source, page=page)
-    boundings = layout.rectangle.image_boundings(image)
+    image = layouta.rectangle.image_frompdf(source, page=page)
+    boundings = layouta.rectangle.image_boundings(image)
     # render detected boundings
     img = cv2.imread(image)  # pylint:disable=E1101
-    img = layout.rectangle.image_render_rectangle(img, boundings)
+    img = layouta.rectangle.image_render_rectangle(img, boundings)
     cv2.imwrite(image, img)  # pylint:disable=E1101
     assert len(boundings) == expected

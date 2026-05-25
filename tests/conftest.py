@@ -9,8 +9,8 @@
 
 import resinf
 
-import layout
+import layouta
 
 pytest_plugins = ['pytester', 'xdist']  # pylint: disable=invalid-name
 
-resinf.setup(layout.ROOT)
+resinf.setup(layouta.ROOT)

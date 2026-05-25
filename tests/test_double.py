@@ -14,15 +14,15 @@ import pytest
 import utilo
 import utilotest
 
-import layout.double
+import layouta.double
 import tests
 
 
 @pytest.mark.xfail(reason='software integration')
 @tests.ughost
 @utilotest.longrun
-def test_layout():
-    percent = layout.double.percentage(hoverpower.PAPER014_PDF)
+def test_layouta():
+    percent = layouta.double.percentage(hoverpower.PAPER014_PDF)
     percent = [item[0] for item in percent]
     expected = (0.61, 1.0, 0.25, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.4, 0.5,
                 1.0, 1.0)
@@ -31,10 +31,10 @@ def test_layout():
 
 @pytest.mark.xfail(reason='software integration')
 @tests.ughost
-def test_layout_page2_page10():
-    percent = layout.double.percentage(hoverpower.PAPER014_PDF, pages=2)[0]
+def test_layouta_page2_page10():
+    percent = layouta.double.percentage(hoverpower.PAPER014_PDF, pages=2)[0]
     assert utilo.near(percent[0], 0.25, diff=0.15)  # VALIDATED
-    percent = layout.double.percentage(hoverpower.PAPER014_PDF, pages=10)[0]
+    percent = layouta.double.percentage(hoverpower.PAPER014_PDF, pages=10)[0]
     assert utilo.near(percent[0], 0.55, diff=0.15)  # VALIDATED
 
 
@@ -47,12 +47,12 @@ def test_layout_page2_page10():
     pytest.param(hoverpower.BACHELOR111_PDF, id='bachelor111'),
 ])
 @utilotest.nightly
-def test_layout_no_double_column(source):
+def test_layouta_no_double_column(source):
     """\
     bachelor111: regression test, do not detect pages 100->110 as double
     """
     utilotest.fixture_requires(source)
-    percent = layout.double.percentage(source)
+    percent = layouta.double.percentage(source)
     percent = [item[0] for item in percent]
     counted = len([item for item in percent if item is not None and item > 0.5])
     assert counted < 5, counted
@@ -71,9 +71,9 @@ def test_layout_no_double_column(source):
     pytest.param(hoverpower.PAPER010_PDF, id='paper010'),
 ])
 @utilotest.longrun
-def test_layout_double_column(source):
+def test_layouta_double_column(source):
     utilotest.fixture_requires(source)
-    percent = layout.double.percentage(source)
+    percent = layouta.double.percentage(source)
     percent = [item[0] for item in percent]
     counted = [item for item in percent if item is not None and item > 0.6]
     rate = len(counted) / len(percent)
@@ -82,13 +82,13 @@ def test_layout_double_column(source):
 
 @tests.ughost
 @utilotest.requires(hoverpower.BOOK173_PDF)
-def test_layout_density_book173p170t173():
+def test_layouta_density_book173p170t173():
     source = hoverpower.BOOK173_PDF
     pages = utilo.rtuple(170, 174)
-    percent = layout.double.percentage(source, pages=pages)
+    percent = layouta.double.percentage(source, pages=pages)
     low = [statistics.mean(item[1]) for item in percent]
     source = hoverpower.PAPER014_PDF
-    percent = layout.double.percentage(source)
+    percent = layouta.double.percentage(source)
     high = [statistics.mean(item[1]) for item in percent]
     low_count = len([item for item in low if item < 0.11])
     high_count = len([item for item in high if item > 0.11])

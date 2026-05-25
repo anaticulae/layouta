@@ -13,7 +13,7 @@ import iamraw
 import pytest
 import utilotest
 
-import layout
+import layouta
 import tests
 
 
@@ -21,15 +21,15 @@ import tests
 @tests.ughost
 @utilotest.longrun
 @utilotest.requires(hoverpower.PAPER014_PDF)
-def test_strategy_layout():
-    result = layout.document_layout(hoverpower.PAPER014_PDF)
+def test_strategy_layouta():
+    result = layouta.document_layouta(hoverpower.PAPER014_PDF)
     assert iamraw.Layout.DOUBLECOLUMN in result
 
 
 @tests.ughost
 @utilotest.requires(hoverpower.PAPER014_PDF)
-def test_strategy_pages_layout():
-    result = layout.pages_layout(hoverpower.PAPER014_PDF)
+def test_strategy_pages_layouta():
+    result = layouta.pages_layouta(hoverpower.PAPER014_PDF)
     result = [
         item for item in result
         if iamraw.Layout.DOUBLECOLUMN_HIGHDENSITY in item
@@ -55,6 +55,6 @@ def test_strategy_pages_layout():
 # @tests.ughost
 # @pytest.mark.parametrize('source', doubles())
 # @utilotest.longrun
-# def test_strategy_double_layout(source):
-#     result = layout.document_layout(source)
+# def test_strategy_double_layouta(source):
+#     result = layouta.document_layouta(source)
 #     assert iamraw.Layout.DOUBLECOLUMN in result

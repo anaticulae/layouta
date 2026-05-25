@@ -6,7 +6,7 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "layout"
+name = "layouta"
 version = "0.3.4"
 description = ""
 requires-python = ">=3.12"
@@ -44,8 +44,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/anaticulae/layout"
-Repository = "https://github.com/anaticulae/layout"
+Homepage = "https://github.com/anaticulae/layouta"
+Repository = "https://github.com/anaticulae/layouta"
 
 [tool.semantic_release]
 version_toml = [
@@ -78,7 +78,7 @@ where = [
     ".",
 ]
 include = [
-    "layout",
+    "layouta",
 ]
 exclude = [
     "tests*",
