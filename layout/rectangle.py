@@ -9,23 +9,23 @@
 
 import os
 
-import configo
+import configos
 import cv2
-import ghost
 import PIL.Image
-import utila
+import ughost
+import utilo
 
-RECTANGLE_WIDTH_MIN = configo.HV_INT_PLUS(default=250)
+RECTANGLE_WIDTH_MIN = configos.HV_INT_PLUS(default=250)
 
-RECTANGLE_HEIGHT_MIN = configo.HV_INT_PLUS(default=150)
+RECTANGLE_HEIGHT_MIN = configos.HV_INT_PLUS(default=150)
 
-RECTANGLE_SIZE_MIN = configo.HV_INT_PLUS(default=RECTANGLE_WIDTH_MIN *
-                                         RECTANGLE_HEIGHT_MIN)
+RECTANGLE_SIZE_MIN = configos.HV_INT_PLUS(default=RECTANGLE_WIDTH_MIN *
+                                          RECTANGLE_HEIGHT_MIN)
 
 
 def image_frompdf(pdf: str, page: int, tmpdir=None):
-    root = ghost.pdfwrite(source=pdf, pages=page, dpi=300, root=tmpdir)
-    outpath = utila.forward_slash(
+    root = ughost.pdfwrite(source=pdf, pages=page, dpi=300, root=tmpdir)
+    outpath = utilo.forward_slash(
         os.path.join(root, f'{page}.png'),
         newline=False,
     )
@@ -34,7 +34,7 @@ def image_frompdf(pdf: str, page: int, tmpdir=None):
 
 # pylint:disable=E1101
 def image_boundings(image: str) -> list:
-    utila.exists_assert(image)
+    utilo.exists_assert(image)
     img = cv2.imread(image)
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     threshold = cv2.adaptiveThreshold(
@@ -55,17 +55,17 @@ def image_boundings(image: str) -> list:
     result = []
     for group in contours:
         rectangle = contour_maximize(group)
-        if utila.rect_size(rectangle) < RECTANGLE_SIZE_MIN:
+        if utilo.rect_size(rectangle) < RECTANGLE_SIZE_MIN:
             continue
-        if utila.rect_width(rectangle) < RECTANGLE_WIDTH_MIN:
+        if utilo.rect_width(rectangle) < RECTANGLE_WIDTH_MIN:
             continue
-        if utila.rect_height(rectangle) < RECTANGLE_HEIGHT_MIN:
+        if utilo.rect_height(rectangle) < RECTANGLE_HEIGHT_MIN:
             continue
         result.append(rectangle)
     for _ in range(10):
         # TODO: REMOVE AFTER FIXING RECTANGLE CLUSTER
-        result = utila.rect_intersecting_cluster(result)
-        result = [utila.rect_max(item) for item in result]
+        result = utilo.rect_intersecting_cluster(result)
+        result = [utilo.rect_max(item) for item in result]
     return result
 
 
@@ -108,7 +108,7 @@ def contour_maximize(contour: list[tuple]) -> tuple:
 
 def density(image, boundings) -> tuple:
     result = []
-    utila.exists_assert(image)
+    utilo.exists_assert(image)
     with PIL.Image.open(image,) as loaded:
         img = loaded.convert('1')
         for bounding in boundings:

@@ -7,4 +7,10 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import resinf
+
+import layout
+
 pytest_plugins = ['pytester', 'xdist']  # pylint: disable=invalid-name
+
+resinf.setup(layout.ROOT)

@@ -9,14 +9,14 @@
 
 import statistics
 
-import configo
+import configos
 import iamraw
 
 import layout.double
 
-LAYOUT_RATE_MIN = configo.HV_PERCENT_PLUS(default=60.0)
+LAYOUT_RATE_MIN = configos.HV_PERCENT_PLUS(default=60.0)
 
-LAYOUT_DOUBLECOLUM_RATE = configo.HV_PERCENT_PLUS(default=70.0)
+LAYOUT_DOUBLECOLUM_RATE = configos.HV_PERCENT_PLUS(default=70.0)
 
 
 def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
@@ -37,7 +37,7 @@ def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
     return result
 
 
-DOUBLE_COLUMN_HIGH_DENSITY = configo.HV_PERCENT_PLUS(default=11)
+DOUBLE_COLUMN_HIGH_DENSITY = configos.HV_PERCENT_PLUS(default=11)
 
 
 def pages_layout(path: str, pages: tuple = None) -> iamraw.Layouts:

@@ -8,23 +8,23 @@
 # =============================================================================
 
 import cv2
-import power
+import hoverpower
 import pytest
 
 import layout.rectangle
 import tests
 
 
-@tests.ghost
+@tests.ughost
 def test_image_frompdf():
-    image = layout.rectangle.image_frompdf(power.PAPER018_PDF, page=0)
+    image = layout.rectangle.image_frompdf(hoverpower.PAPER018_PDF, page=0)
     assert image
 
 
-@tests.ghost
+@tests.ughost
 @pytest.mark.parametrize('source, page, expected', [
-    pytest.param(power.PAPER018_PDF, 1, 1, id='paper018page1'),
-    pytest.param(power.PAPER014_PDF,
+    pytest.param(hoverpower.PAPER018_PDF, 1, 1, id='paper018page1'),
+    pytest.param(hoverpower.PAPER014_PDF,
                  10,
                  9,
                  id='paper014page10',

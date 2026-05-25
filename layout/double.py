@@ -7,11 +7,11 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import configo
+import configos
 import cv2
-import ghost
-import pdfinfo.pages
-import utila
+import pdflog.pages
+import ughost
+import utilo
 
 import layout
 import layout.rectangle
@@ -20,12 +20,12 @@ LAYOUT_WORKER = 14
 
 
 def percentage(path: str, pages: tuple = None, debug: bool = False) -> tuple:
-    utila.exists_assert(path)
-    pdfpages = pdfinfo.pages.determine(path)
-    tmpdir = utila.tmpdir(layout.ROOT)
-    with utila.GeorgFork(returncode=False, worker=LAYOUT_WORKER) as fork:
+    utilo.exists_assert(path)
+    pdfpages = pdflog.pages.determine(path)
+    tmpdir = utilo.tmpdir(layout.ROOT)
+    with utilo.GeorgFork(returncode=False, worker=LAYOUT_WORKER) as fork:
         for page in range(pdfpages):
-            if utila.should_skip(page, pages):
+            if utilo.should_skip(page, pages):
                 continue
             fork.fork(
                 extract_page,
@@ -47,7 +47,7 @@ def extract_page(
     tmpdir=None,
     debug: bool = False,
 ) -> float:
-    if not ghost.HAS_GHOST:
+    if not ughost.HAS_GHOST:
         return NO_GHOST
     image = layout.rectangle.image_frompdf(pdf=path, page=page, tmpdir=tmpdir)
     boundings = layout.rectangle.image_boundings(image)
@@ -66,7 +66,7 @@ def extract_page(
 
 PAGE_HEIGHT = '3508'  # 300 DPI DINA4
 
-DOUBLE_MIN_HEIGHT = configo.HV_FLOAT_PLUS(default=1000.0)
+DOUBLE_MIN_HEIGHT = configos.HV_FLOAT_PLUS(default=1000.0)
 
 
 def double_column(
@@ -99,7 +99,7 @@ def double_column(
     for item in double:
         start, end = item[0], item[-1]
         result += percent * (end - start)
-    result: float = utila.roundme(result)
+    result: float = utilo.roundme(result)
     return result
 
 
@@ -135,16 +135,16 @@ def bounding_todouble(
         doubled = (x1 < center_right or x0 > center_left)
         if x0 < center_left and x1 > center_right:
             doubled = False
-        for yn in utila.ranges(start=y0, stop=y1, step=stepsize):  # pylint:disable=C0103
+        for yn in utilo.ranges(start=y0, stop=y1, step=stepsize):  # pylint:disable=C0103
             yn = int(yn / 5) * 5  # pylint:disable=C0103
             if doubled:
                 double.append(yn)
             else:
                 normal.append(yn)
     # avoid duplicated content
-    double, normal = utila.unique(double), utila.unique(normal)
+    double, normal = utilo.unique(double), utilo.unique(normal)
     double = [item for item in double if item not in normal]
-    double = utila.groupby_diff(double, maxdiff=stepsize * 2)
+    double = utilo.groupby_diff(double, maxdiff=stepsize * 2)
     double.sort()
     normal.sort()
     return double

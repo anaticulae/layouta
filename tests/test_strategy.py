@@ -7,28 +7,27 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import hardcore
+# import hardcore
+import hoverpower
 import iamraw
-import power
 import pytest
-import utila
-import utilatest
+import utilotest
 
 import layout
 import tests
 
 
 @pytest.mark.xfail(reason='software integration')
-@tests.ghost
-@utilatest.longrun
+@tests.ughost
+@utilotest.longrun
 def test_strategy_layout():
-    result = layout.document_layout(power.PAPER014_PDF)
+    result = layout.document_layout(hoverpower.PAPER014_PDF)
     assert iamraw.Layout.DOUBLECOLUMN in result
 
 
-@tests.ghost
+@tests.ughost
 def test_strategy_pages_layout():
-    result = layout.pages_layout(power.PAPER014_PDF)
+    result = layout.pages_layout(hoverpower.PAPER014_PDF)
     result = [
         item for item in result
         if iamraw.Layout.DOUBLECOLUMN_HIGHDENSITY in item
@@ -37,24 +36,23 @@ def test_strategy_pages_layout():
     assert result in {9, 11}  # MAY CHANGE LATER
 
 
-def doubles():
-    failing = {'Linuxforbeginners', 'beno'}
-    resources = power.DOUBLECOLUMNS + list(hardcore.DOUBLE_COLUMN)
-    named = [(item, utila.simple(utila.file_name(item))) for item in resources]
-    result = [
-        pytest.param(
-            path,
-            id=name,
-            marks=pytest.mark.xfail(reason='rotation not supported'),
-        ) if name in failing else pytest.param(path, id=name)
-        for path, name in named
-    ]
-    return result
+# def doubles():
+#     failing = {'Linuxforbeginners', 'beno'}
+#     resources = hoverpower.DOUBLECOLUMNS + list(hardcore.DOUBLE_COLUMN)
+#     named = [(item, utilo.simple(utilo.file_name(item))) for item in resources]
+#     result = [
+#         pytest.param(
+#             path,
+#             id=name,
+#             marks=pytest.mark.xfail(reason='rotation not supported'),
+#         ) if name in failing else pytest.param(path, id=name)
+#         for path, name in named
+#     ]
+#     return result
 
-
-# @tests.ghost
+# @tests.ughost
 # @pytest.mark.parametrize('source', doubles())
-# @utilatest.longrun
+# @utilotest.longrun
 # def test_strategy_double_layout(source):
 #     result = layout.document_layout(source)
 #     assert iamraw.Layout.DOUBLECOLUMN in result

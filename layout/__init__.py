@@ -15,3 +15,4 @@ from layout.strategy import pages_layout
 __version__ = '0.3.4'
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+PACKAGE = 'layout'
