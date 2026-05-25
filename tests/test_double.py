@@ -51,7 +51,7 @@ def test_layout_no_double_column(source):
     """\
     bachelor111: regression test, do not detect pages 100->110 as double
     """
-    utilotest.requires(source)
+    utilotest.fixture_requires(source)
     percent = layout.double.percentage(source)
     percent = [item[0] for item in percent]
     counted = len([item for item in percent if item is not None and item > 0.5])
@@ -72,6 +72,7 @@ def test_layout_no_double_column(source):
 ])
 @utilotest.longrun
 def test_layout_double_column(source):
+    utilotest.fixture_requires(source)
     percent = layout.double.percentage(source)
     percent = [item[0] for item in percent]
     counted = [item for item in percent if item is not None and item > 0.6]
@@ -80,6 +81,7 @@ def test_layout_double_column(source):
 
 
 @tests.ughost
+@utilotest.requires(hoverpower.BOOK173_PDF)
 def test_layout_density_book173p170t173():
     source = hoverpower.BOOK173_PDF
     pages = utilo.rtuple(170, 174)

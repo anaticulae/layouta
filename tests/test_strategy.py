@@ -20,12 +20,14 @@ import tests
 @pytest.mark.xfail(reason='software integration')
 @tests.ughost
 @utilotest.longrun
+@utilotest.requires(hoverpower.PAPER014_PDF)
 def test_strategy_layout():
     result = layout.document_layout(hoverpower.PAPER014_PDF)
     assert iamraw.Layout.DOUBLECOLUMN in result
 
 
 @tests.ughost
+@utilotest.requires(hoverpower.PAPER014_PDF)
 def test_strategy_pages_layout():
     result = layout.pages_layout(hoverpower.PAPER014_PDF)
     result = [
