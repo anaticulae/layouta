@@ -10,14 +10,13 @@
 import cv2
 import hoverpower
 import pytest
-import utilotest
 
 import layouta.rectangle
 import tests
 
 
 @tests.ughost
-@utilotest.requires(hoverpower.PAPER018_PDF)
+@tests.exists(hoverpower.PAPER018_PDF)
 def test_image_frompdf():
     image = layouta.rectangle.image_frompdf(hoverpower.PAPER018_PDF, page=0)
     assert image
@@ -33,7 +32,7 @@ def test_image_frompdf():
                  marks=pytest.mark.xfail(reason='software integration')),
 ])
 def test_image_bounding(source, page, expected):
-    utilotest.fixture_requires(source)
+    tests.exists(source)
     image = layouta.rectangle.image_frompdf(source, page=page)
     boundings = layouta.rectangle.image_boundings(image)
     # render detected boundings

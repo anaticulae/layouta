@@ -21,6 +21,7 @@ import tests
 @pytest.mark.xfail(reason='software integration')
 @tests.ughost
 @utilotest.longrun
+@tests.exists(hoverpower.PAPER014_PDF)
 def test_layouta():
     percent = layouta.double.percentage(hoverpower.PAPER014_PDF)
     percent = [item[0] for item in percent]
@@ -31,6 +32,7 @@ def test_layouta():
 
 @pytest.mark.xfail(reason='software integration')
 @tests.ughost
+@tests.exists(hoverpower.PAPER014_PDF)
 def test_layouta_page2_page10():
     percent = layouta.double.percentage(hoverpower.PAPER014_PDF, pages=2)[0]
     assert utilo.near(percent[0], 0.25, diff=0.15)  # VALIDATED
@@ -51,7 +53,7 @@ def test_layouta_no_double_column(source):
     """\
     bachelor111: regression test, do not detect pages 100->110 as double
     """
-    utilotest.fixture_requires(source)
+    tests.exists(source)
     percent = layouta.double.percentage(source)
     percent = [item[0] for item in percent]
     counted = len([item for item in percent if item is not None and item > 0.5])
@@ -72,7 +74,7 @@ def test_layouta_no_double_column(source):
 ])
 @utilotest.longrun
 def test_layouta_double_column(source):
-    utilotest.fixture_requires(source)
+    tests.exists(source)
     percent = layouta.double.percentage(source)
     percent = [item[0] for item in percent]
     counted = [item for item in percent if item is not None and item > 0.6]
@@ -81,7 +83,7 @@ def test_layouta_double_column(source):
 
 
 @tests.ughost
-@utilotest.requires(hoverpower.BOOK173_PDF)
+@tests.exists(hoverpower.BOOK173_PDF)
 def test_layouta_density_book173p170t173():
     source = hoverpower.BOOK173_PDF
     pages = utilo.rtuple(170, 174)

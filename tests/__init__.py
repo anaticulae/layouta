@@ -9,5 +9,10 @@
 
 import pytest
 import ughost as gs
+import utilo
 
 ughost = pytest.mark.skipif(not gs.HAS_GHOST, reason='require ughost')
+exists = lambda x: pytest.mark.skipif(
+    not utilo.exists(x),
+    reason=f'require {x}',
+)
