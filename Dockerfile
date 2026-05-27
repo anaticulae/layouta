@@ -9,6 +9,10 @@
 
 FROM ghcr.io/anaticulae/baw:80681b9-python
 
+RUN apt-get update && \
+    apt-get install -y ghostscript && \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /var/install
 
 COPY pyproject.toml .
