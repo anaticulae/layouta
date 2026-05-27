@@ -17,6 +17,22 @@ import utilotest
 import layouta.double
 import tests
 
+EXPECTED_PAPER014 = (
+    0.61,
+    1.0,
+    0.25,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.4,
+    0.5,
+    1.0,
+    1.0,
+)
 
 @pytest.mark.xfail(reason='software integration')
 @tests.ughost
@@ -25,9 +41,7 @@ import tests
 def test_layout():
     percent = layouta.double.percentage(hoverpower.PAPER014_PDF)
     percent = [item[0] for item in percent]
-    expected = (0.61, 1.0, 0.25, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.4, 0.5,
-                1.0, 1.0)
-    assert utilo.nears(percent, expected, 0.10)
+    assert utilo.nears(percent, EXPECTED_PAPER014, diff=0.10)
 
 
 @pytest.mark.xfail(reason='software integration')
