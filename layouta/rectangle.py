@@ -7,8 +7,6 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
-
 import configos
 import cv2
 import PIL.Image
@@ -26,7 +24,7 @@ RECTANGLE_SIZE_MIN = configos.HV_INT_PLUS(default=RECTANGLE_WIDTH_MIN *
 def image_frompdf(pdf: str, page: int, tmpdir=None):
     root = ughost.pdfwrite(source=pdf, pages=page, dpi=300, root=tmpdir)
     outpath = utilo.forward_slash(
-        os.path.join(root, f'{page}.png'),
+        utilo.join(root, f'{page}.png'),
         newline=False,
     )
     return outpath
