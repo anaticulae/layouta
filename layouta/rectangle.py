@@ -21,7 +21,7 @@ RECTANGLE_SIZE_MIN = configos.HV_INT_PLUS(default=RECTANGLE_WIDTH_MIN *
                                           RECTANGLE_HEIGHT_MIN)
 
 
-def image_frompdf(pdf: str, page: int, tmpdir=None):
+def image_frompdf(pdf: str, page: int, tmpdir: str | None = None) -> str:
     root = ughost.pdfwrite(source=pdf, pages=page, dpi=300, root=tmpdir)
     outpath = utilo.forward_slash(
         utilo.join(root, f'{page}.png'),
