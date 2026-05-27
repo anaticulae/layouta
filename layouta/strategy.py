@@ -19,7 +19,7 @@ LAYOUT_RATE_MIN = configos.HV_PERCENT_PLUS(default=60.0)
 LAYOUT_DOUBLECOLUM_RATE = configos.HV_PERCENT_PLUS(default=70.0)
 
 
-def document_layouta(path: str, pages: tuple = None) -> iamraw.Layout:
+def document_layout(path: str, pages: tuple = None) -> iamraw.Layout:
     doubles = layouta.double.percentage(path=path, pages=pages)
     doubles = [item[0] for item in doubles]
     page_count = len(doubles)
@@ -40,7 +40,7 @@ def document_layouta(path: str, pages: tuple = None) -> iamraw.Layout:
 DOUBLE_COLUMN_HIGH_DENSITY = configos.HV_PERCENT_PLUS(default=11)
 
 
-def pages_layouta(path: str, pages: tuple = None) -> iamraw.Layouts:
+def pages_layout(path: str, pages: tuple = None) -> iamraw.Layouts:
     doubles = layouta.double.percentage(path=path, pages=pages)
     result = []
     for double_column, density in doubles:
