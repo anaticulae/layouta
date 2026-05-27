@@ -83,3 +83,11 @@ include = [
 exclude = [
     "tests*",
 ]
+
+[tool.hoverpower]
+packages = [
+    "BACHELOR",
+    "DISS",
+    "MASTER",
+    "PAPER",
+]
