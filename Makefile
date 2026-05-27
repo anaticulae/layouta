@@ -7,6 +7,8 @@ NAME = layouta
 IMAGE := $(NAME):$(VERSION)
 IMAGE_NAME := ghcr.io/anaticulae/$(IMAGE)
 
+HOVERPOWER_STORE := /tmp/power/hoverpower/repo
+
 docker-build:
 	docker build -t $(IMAGE_NAME) .
 
@@ -17,7 +19,7 @@ docker-doctest: docker-build
 	docker run\
 		-v $(CURDIR):/var/workdir\
 		$(IMAGE_NAME)\
-		-e HOVERPOWER_STORE=/tmp/layouta/hoverpower/repo\
+		-e HOVERPOWER_STORE=$(HOVERPOWER_STORE)\
 		-e HOVERPOWER_SECRET=$(HOVERPOWER_SECRET)\
 		"baw test docs"
 
@@ -25,7 +27,7 @@ docker-fasttest: docker-decrypt
 	docker run\
 		-v $(CURDIR):/var/workdir\
 		-v /tmp/power:/tmp/power\
-		-e HOVERPOWER_STORE=/tmp/layouta/repo\
+		-e HOVERPOWER_STORE=$(HOVERPOWER_STORE)\
 		-e HOVERPOWER_SECRET=$(HOVERPOWER_SECRET)\
 		$(IMAGE_NAME)\
 		"baw test fast"
@@ -34,7 +36,7 @@ docker-longtest: docker-decrypt
 	docker run\
 		-v $(CURDIR):/var/workdir\
 		-v /tmp/power:/tmp/power\
-		-e HOVERPOWER_STORE=/tmp/layouta/repo\
+		-e HOVERPOWER_STORE=$(HOVERPOWER_STORE)\
 		-e HOVERPOWER_SECRET=$(HOVERPOWER_SECRET)\
 		$(IMAGE_NAME)\
 		"baw test long"
@@ -43,7 +45,7 @@ docker-alltest: docker-decrypt
 	docker run\
 		-v $(CURDIR):/var/workdir\
 		-v /tmp/power:/tmp/power\
-		-e HOVERPOWER_STORE=/tmp/layouta/repo\
+		-e HOVERPOWER_STORE=$(HOVERPOWER_STORE)\
 		-e HOVERPOWER_SECRET=$(HOVERPOWER_SECRET)\
 		$(IMAGE_NAME)\
 		"baw test all"
@@ -58,7 +60,7 @@ docker-decrypt: docker-build
 	docker run\
 		-v $(CURDIR):/var/workdir\
 		-v /tmp/power:/tmp/power\
-		-e HOVERPOWER_STORE=/tmp/layouta/repo\
+		-e HOVERPOWER_STORE=$(HOVERPOWER_STORE)\
 		-e HOVERPOWER_SECRET=$(HOVERPOWER_SECRET)\
 		$(IMAGE_NAME)\
 		"powerdownload && powerdecrypt"
