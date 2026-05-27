@@ -34,6 +34,7 @@ EXPECTED_PAPER014 = (
     1.0,
 )
 
+
 @pytest.mark.xfail(reason='software integration')
 @tests.ughost
 @utilotest.longrun
@@ -52,6 +53,14 @@ def test_layout_page2_page10():
     assert utilo.near(percent[0], 0.25, diff=0.15)  # VALIDATED
     percent = layouta.double.percentage(hoverpower.PAPER014_PDF, pages=10)[0]
     assert utilo.near(percent[0], 0.55, diff=0.15)  # VALIDATED
+
+
+@pytest.mark.xfail(reason='software integration')
+@tests.ughost
+@tests.exists(hoverpower.PAPER014_PDF)
+def test_layout_page1():
+    percent = layouta.double.percentage(hoverpower.PAPER014_PDF, pages=1)[0]
+    assert utilo.near(percent[0], EXPECTED_PAPER014[1], diff=0.15)
 
 
 @pytest.mark.parametrize('source', [
