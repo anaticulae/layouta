@@ -1,6 +1,378 @@
 # CHANGELOG
 
 
+## v1.1.0 (2026-08-04)
+
+### Chores
+
+- **make**: Do not release twice
+  ([`2249abd`](https://github.com/anaticulae/layouta/commit/2249abd0a6bc65ac050dd45326b710dd97773b4b))
+
+- **make**: Hide secret in log
+  ([`a9705f8`](https://github.com/anaticulae/layouta/commit/a9705f8cca82124e3fb6774a25a7b7849b1f4e60))
+
+- **pyproject**: Release on every commit
+  ([`4dad692`](https://github.com/anaticulae/layouta/commit/4dad6922bcd749b2df6ad301c653957779231d6b))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`2654ed7`](https://github.com/anaticulae/layouta/commit/2654ed73f45cd84b155167d279fe6a59fa10572c))
+
+- **test**: Enable linter step
+  ([`6fb55d3`](https://github.com/anaticulae/layouta/commit/6fb55d3ade281f2ddf15c811670edbbcc162e749))
+
+### Features
+
+- **cv2**: Do not fail on missing cv2
+  ([`4388613`](https://github.com/anaticulae/layouta/commit/4388613b6f4e5bb342a40fc147e05f71b55b78ce))
+
+
 ## v1.0.0 (2026-05-27)
+
+### Chores
+
+- **docker**: Adjust docker
+  ([`0d67c34`](https://github.com/anaticulae/layouta/commit/0d67c34096842fa6d7ad078b55de7e1f0e6ed144))
+
+- **docker**: Install ghostscript
+  ([`8fd3e9f`](https://github.com/anaticulae/layouta/commit/8fd3e9f6d211e37e1f18ea0d374a076a4e9d9e88))
+
+- **github**: Add .github
+  ([`cea0dc5`](https://github.com/anaticulae/layouta/commit/cea0dc560c1e031ab4b76da41a26dc1f8635a5e4))
+
+- **github**: Download resources
+  ([`fb307fe`](https://github.com/anaticulae/layouta/commit/fb307fea0539412a9db81a506f3b3572d387b6eb))
+
+- **Jenkins**: Add integrate, pre-release and rebase step
+  ([`8a91f06`](https://github.com/anaticulae/layouta/commit/8a91f061f57ab2e5680264065ed708ee30744e8a))
+
+- **Jenkins**: Upgrade Jenkinsfile
+  ([`fb4285f`](https://github.com/anaticulae/layouta/commit/fb4285f663c84fea371735f84bb48aa0c73520f0))
+
+- **Jenkins**: Upgrade pipe library
+  ([`2b95580`](https://github.com/anaticulae/layouta/commit/2b95580b994fde67b9b7b91abe7d80e83666c355))
+
+- **make**: Download test resources
+  ([`1af4fd2`](https://github.com/anaticulae/layouta/commit/1af4fd20fb9436b3df6c355a06bbc8ed602e08e3))
+
+- **project**: Add dynamic versioning
+  ([`7171022`](https://github.com/anaticulae/layouta/commit/7171022c9f7aa0ac677a7f596920a530de3eae69))
+
+- **project**: Add modern project layout
+  ([`351ec4a`](https://github.com/anaticulae/layouta/commit/351ec4adb2d5c23c6cdc96dfcc5abcf64fd29ef3))
+
+- **project**: Adjust requirements
+  ([`7924766`](https://github.com/anaticulae/layouta/commit/7924766266d9311b3008bef102a14564d1539638))
+
+- **project**: Rename project
+  ([`e33b901`](https://github.com/anaticulae/layouta/commit/e33b9010bfbd2cb01361048ff7f0720722e468f9))
+
+- **project**: Shrink resource downloader
+  ([`b3a2cce`](https://github.com/anaticulae/layouta/commit/b3a2cced098e39098ee3bb976dcebfcb93f9c309))
+
+- **requirements**: Upgrade requirements.txt
+  ([`2003bc8`](https://github.com/anaticulae/layouta/commit/2003bc80429ee0f99da7087681253e0210f4338f))
+
+### Documentation
+
+- **rectangle**: Extend interface documentation
+  ([`d16c792`](https://github.com/anaticulae/layouta/commit/d16c7928306c86ddacd133b6864e28d96fd507d4))
+
+### Refactoring
+
+- **make**: Introduce global variable
+  ([`ee478fe`](https://github.com/anaticulae/layouta/commit/ee478fe6b1bfc2188bae2f9dd9b85c74f2fc5e4f))
+
+- **packages**: Adjust package names
+  ([`02873fb`](https://github.com/anaticulae/layouta/commit/02873fb28204631215b49888d13fff2ae5d5779a))
+
+- **rectangle**: Replace with utilo code
+  ([`1de272b`](https://github.com/anaticulae/layouta/commit/1de272b770359b73bdb46db42ee6381c69d2d201))
+
+- **style**: Adjust names
+  ([`fb0fcca`](https://github.com/anaticulae/layouta/commit/fb0fcca7a83542c57352f06f6cb62bd9e35ade57))
+
+### Testing
+
+- **double**: Add regression test to prepare implementation
+  ([`f7801ff`](https://github.com/anaticulae/layouta/commit/f7801ff0e1123d863b5c9ad43879226b7b3b30d3))
+
+- **fix**: Adjust resource skipper
+  ([`d1f11a3`](https://github.com/anaticulae/layouta/commit/d1f11a3364d509a7e27ac7d3f1f3936ea6f36769))
+
+- **refactor**: Improve code style
+  ([`95be1cf`](https://github.com/anaticulae/layouta/commit/95be1cf85886b2f27b4026496e211f72c865116e))
+
+- **skip**: Skip resources
+  ([`07a596e`](https://github.com/anaticulae/layouta/commit/07a596ed5bb91eca438b17d9ce867bc3cc53efb4))
+
+
+## v0.3.4 (2022-12-06)
+
+### Chores
+
+- **Jenkins**: Docken is not required
+  ([`bdb4683`](https://github.com/anaticulae/layouta/commit/bdb46838a8a24c1a4dd17bf33b01a52f0d93cefe))
+
+- **requirements**: Upgrade requirements.txt
+  ([`656719b`](https://github.com/anaticulae/layouta/commit/656719baa4c299ab329cc7d99a41da98805fa9dd))
+
+
+## v0.3.3 (2022-12-03)
+
+### Chores
+
+- **Jenkins**: Add pipe library
+  ([`14e6329`](https://github.com/anaticulae/layouta/commit/14e6329c58aab5f5547c86aaa801c29d81eb939c))
+
+- **Jenkins**: Convert nightly to all
+  ([`b49aea6`](https://github.com/anaticulae/layouta/commit/b49aea63e09f8fe2963338d5a6b3d59f6ed216e2))
+
+- **Jenkins**: Do not run in privileged mode
+  ([`1e86393`](https://github.com/anaticulae/layouta/commit/1e86393f7cb72b8b47d5bc4873433f9f69a29c1d))
+
+- **Jenkins**: Upgrade pipeline
+  ([`26d006b`](https://github.com/anaticulae/layouta/commit/26d006be03537069cf49049a7e9c42e3b4cbcb62))
+
+- **Jenkins**: Upgrade to image with ghost support
+  ([`3c6caee`](https://github.com/anaticulae/layouta/commit/3c6caee4da7db8a85790b1cbb004f23fd294c9be))
+
+- **requirements**: Upgrade requirements.txt
+  ([`f03b2e6`](https://github.com/anaticulae/layouta/commit/f03b2e6fd84a1e9ddd51129137ec0970292fdfcd))
+
+- **setup**: Use quick installer
+  ([`57a0487`](https://github.com/anaticulae/layouta/commit/57a0487798316d510ddf744b8ed4190159535018))
+
+### Code Style
+
+- **Changelog**: Adjust for automation tool
+  ([`9699f87`](https://github.com/anaticulae/layouta/commit/9699f87208bf870e2e5a0ef5ed2deb0e94a8f9ac))
+
+### Refactoring
+
+- **replace**: Automated replacement
+  ([`442d9bd`](https://github.com/anaticulae/layouta/commit/442d9bd9c9202e0423ecb56bb09794f1da6a6462))
+
+### Testing
+
+- **skip**: Disable broken unit tests
+  ([`d87197c`](https://github.com/anaticulae/layouta/commit/d87197ca02dc463fb664df02ddccc4be18fe5b0f))
+
+
+## v0.3.2 (2022-09-28)
+
+### Chores
+
+- **requirements**: Decrease requirement
+  ([`407349f`](https://github.com/anaticulae/layouta/commit/407349fcbd0bed99d937835f69361e491620dfa4))
+
+
+## v0.3.1 (2022-09-28)
+
+### Bug Fixes
+
+- **double**: Skip run if ghost is not installed
+  ([`077e543`](https://github.com/anaticulae/layouta/commit/077e543b0fb7654d27efc97da7a482c9dd8d53cd))
+
+### Chores
+
+- **ci**: Add Jenkinsfile
+  ([`128afef`](https://github.com/anaticulae/layouta/commit/128afef0d140c81f1cfeb9a66da20d9b2e69aa55))
+
+- **requirements**: Make opencv more flexible
+  ([`17f9347`](https://github.com/anaticulae/layouta/commit/17f934741bfbac26cd0856c67e5a1d14d42da0a1))
+
+- **requirements**: Upgrade requirements.txt
+  ([`8898e87`](https://github.com/anaticulae/layouta/commit/8898e879b28949c18d54d3fb4ec034b5820b0d14))
+
+### Testing
+
+- **ghost**: Skip tests if ghost is not installed
+  ([`70c52ca`](https://github.com/anaticulae/layouta/commit/70c52caf6b64e6e026c82e2751350b0d4aa26727))
+
+- **refactor**: Clarify naming
+  ([`6f68945`](https://github.com/anaticulae/layouta/commit/6f689455292b8993e926149ffab54adc19cea4c7))
+
+
+## v0.3.0 (2022-02-09)
+
+### Chores
+
+- **requirements**: Add PIL
+  ([`34255c9`](https://github.com/anaticulae/layouta/commit/34255c9e2a56651186280ce697338be8c46e688d))
+
+- **requirements**: Upgrade requirements.txt
+  ([`cdc83c8`](https://github.com/anaticulae/layouta/commit/cdc83c88298618e05925b8aef12bfffdfde17149))
+
+### Documentation
+
+- **copyright**: Happy New Year!
+  ([`0fa453a`](https://github.com/anaticulae/layouta/commit/0fa453ae7e1c684f7a80e3459a2872cbcdfb168a))
+
+- **fix**: Adjust modules path
+  ([`9050c29`](https://github.com/anaticulae/layouta/commit/9050c29d402a021fec39b4a9ee75bd8336a44ee5))
+
+- **strategy**: Adjust interface documentation
+  ([`a809cb2`](https://github.com/anaticulae/layouta/commit/a809cb2b9d2c2a561fe54455ce236c50b1788d43))
+
+### Features
+
+- **double**: Add density to layout determiner
+  ([`ef08b55`](https://github.com/anaticulae/layouta/commit/ef08b55dbb7967ccf15869c97841923284f75bd5))
+
+- **rectangle**: Add method to determine black and white density
+  ([`33e3198`](https://github.com/anaticulae/layouta/commit/33e319820075f3439c5229210e42d6bede65fadd))
+
+- **strategy**: Add high density double column
+  ([`85e617d`](https://github.com/anaticulae/layouta/commit/85e617df9a4d333c98046424a5149be2e807823e))
+
+### Refactoring
+
+- **double**: Simplify code
+  ([`529238f`](https://github.com/anaticulae/layouta/commit/529238f5ab5d489b20c32c910150430ad0617d22))
+
+- **rectangle**: Move color to const
+  ([`f34626f`](https://github.com/anaticulae/layouta/commit/f34626f959ebf609d09421c93ef31becbf84fb06))
+
+### Testing
+
+- **double**: Add test to decide between high and low density
+  ([`d5ea6f2`](https://github.com/anaticulae/layouta/commit/d5ea6f2df02f0d716dc9088f626ad964c7e51b1e))
+
+- **style**: Format code
+  ([`b174fed`](https://github.com/anaticulae/layouta/commit/b174fed3fcd66579c2610bda7ad34c82bf932eed))
+
+
+## v0.2.4 (2021-12-07)
+
+### Chores
+
+- **requirements**: Add configo
+  ([`d7400fc`](https://github.com/anaticulae/layouta/commit/d7400fca4819a037495cf99b9be2b21ce3224a16))
+
+- **requirements**: Upgrade requirements.txt
+  ([`3c5474b`](https://github.com/anaticulae/layouta/commit/3c5474b64387f247a702930988c40618927e95d6))
+
+### Refactoring
+
+- **hv**: Use real holy values
+  ([`dc7c28b`](https://github.com/anaticulae/layouta/commit/dc7c28b7864624c9219a879c7cc602601e6ea564))
+
+
+## v0.2.3 (2021-09-19)
+
+### Bug Fixes
+
+- **double**: Do not detect single element as double column
+  ([`6409331`](https://github.com/anaticulae/layouta/commit/6409331016025a52b85b900c9f05c6b4c6a2f362))
+
+### Chores
+
+- **requirements**: Upgrade requirements.txt
+  ([`ba0ecf2`](https://github.com/anaticulae/layouta/commit/ba0ecf2a89b2909c2af9e1b2964263c998068ec1))
+
+### Features
+
+- **ghost**: Write extracted files to a single folder
+  ([`60871e5`](https://github.com/anaticulae/layouta/commit/60871e550776627d8ec69c48e6f5dbfcb4d74719))
+
+### Testing
+
+- **double**: Do not detect single layout as double column
+  ([`ebf5c30`](https://github.com/anaticulae/layouta/commit/ebf5c306cd92a878da6a1a492debe36c3973abbf))
+
+
+## v0.2.2 (2021-09-03)
+
+### Bug Fixes
+
+- **strategy**: Handle zero page division
+  ([`558e6ca`](https://github.com/anaticulae/layouta/commit/558e6ca98530f18edda4295735b7cda6b6a072a4))
+
+### Chores
+
+- **requirements**: Upgrade requirements.txt
+  ([`134cd28`](https://github.com/anaticulae/layouta/commit/134cd282cb443bb44bbd9ea1ead8b56e896e468a))
+
+- **test**: Keep dev build fast
+  ([`bb91434`](https://github.com/anaticulae/layouta/commit/bb91434db5b9836ff7073dfa570f37c5db1d2300))
+
+### Testing
+
+- **fix**: Adjust test after upgrading resources
+  ([`76b508d`](https://github.com/anaticulae/layouta/commit/76b508df6b84f168347f7ddc38c0bb50fda6c750))
+
+
+## v0.2.1 (2021-08-28)
+
+### Bug Fixes
+
+- **strategy**: Skip rotated pages
+  ([`1faf15d`](https://github.com/anaticulae/layouta/commit/1faf15d62533728186be0215798c151a00bfead2))
+
+### Chores
+
+- **requirements**: Add hardcore package
+  ([`8c3345a`](https://github.com/anaticulae/layouta/commit/8c3345a75f611b511bf29975c9307a00a1d8922a))
+
+### Testing
+
+- **strategy**: Verify double column algorithm
+  ([`e8240a6`](https://github.com/anaticulae/layouta/commit/e8240a6ecf2c0c8dc23a0aded8a48a7f4e14174d))
+
+
+## v0.2.0 (2021-08-28)
+
+### Chores
+
+- **requirements**: Add ghost
+  ([`c09a987`](https://github.com/anaticulae/layouta/commit/c09a98763482b0077a662f2fcb0ec05b74685448))
+
+- **requirements**: Add iamraw package
+  ([`7fe7bf3`](https://github.com/anaticulae/layouta/commit/7fe7bf32e31128b237ba288ce0984a60f58ccaaf))
+
+### Features
+
+- **strategy**: Add method to determine document layout
+  ([`4c250d6`](https://github.com/anaticulae/layouta/commit/4c250d65127f2bf5815db457b58be9c770c0143e))
+
+- **strategy**: Add method to determine pages layouts
+  ([`a58210d`](https://github.com/anaticulae/layouta/commit/a58210d532acb9c40b88e6735afb13b73e2af0d1))
+
+### Refactoring
+
+- **rectangle**: Replace with ghost code
+  ([`2732a24`](https://github.com/anaticulae/layouta/commit/2732a240104a75ab5fe56db0262753b5d291c682))
+
+
+## v0.1.0 (2021-08-28)
+
+### Chores
+
+- **config**: Help pylint to lint cv2 correctly
+  ([`05bcaa8`](https://github.com/anaticulae/layouta/commit/05bcaa8a2c4342bea0bc3757c03a5676768a09b8))
+
+- **requirements**: Add pdfinfo
+  ([`c68290b`](https://github.com/anaticulae/layouta/commit/c68290bca07e10849dd970ac75f484b40dbc1c8d))
+
+- **requirements**: Extend requirements
+  ([`800c12f`](https://github.com/anaticulae/layouta/commit/800c12f1ea2d62b5cdaeb322a4c57f22327a2447))
+
+### Code Style
+
+- **format**: Format code
+  ([`f9eb043`](https://github.com/anaticulae/layouta/commit/f9eb04391d94fe8534beddec0084efe6e224c520))
+
+### Features
+
+- **move**: Move sections code
+  ([`90e6b1f`](https://github.com/anaticulae/layouta/commit/90e6b1f1d5bf1a2460a394f7512a83a47a86d4d7))
+
+### Refactoring
+
+- **move**: Adjust naming
+  ([`bb49694`](https://github.com/anaticulae/layouta/commit/bb49694a6e08df30b65cee14bf74a998b9da4865))
+
+
+## v0.0.0 (2021-08-28)
 
 - Initial Release
