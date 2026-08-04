@@ -8,10 +8,16 @@
 # =============================================================================
 
 import configos
-import cv2
+import utilo
+
+try:
+    import cv2
+except ImportError:
+    utilo.error('could not import cv2, libGL.so.1 is missing')
+    cv2 = None
+
 import PIL.Image
 import ughost
-import utilo
 
 RECTANGLE_WIDTH_MIN = configos.HV_INT_PLUS(default=250)
 
@@ -32,6 +38,9 @@ def image_frompdf(pdf: str, page: int, tmpdir: str | None = None) -> str:
 
 # pylint:disable=E1101
 def image_boundings(image: str) -> list:
+    if not cv2:
+        utilo.error('no cv2: layouta:image_boundings')
+        return []
     utilo.exists_assert(image)
     img = cv2.imread(image)
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)

@@ -8,10 +8,15 @@
 # =============================================================================
 
 import configos
-import cv2
+import utilo
+
+try:
+    import cv2
+except ImportError:
+    utilo.error('could not import cv2, libGL.so.1 is missing')
+    cv2 = None
 import pdflog.pages
 import ughost
-import utilo
 
 import layouta
 import layouta.rectangle
@@ -47,7 +52,7 @@ def extract_page(
     tmpdir=None,
     debug: bool = False,
 ) -> float:
-    if not ughost.HAS_GHOST:
+    if not ughost.HAS_GHOST or not cv2:
         return NO_GHOST
     image = layouta.rectangle.image_frompdf(pdf=path, page=page, tmpdir=tmpdir)
     boundings = layouta.rectangle.image_boundings(image)
